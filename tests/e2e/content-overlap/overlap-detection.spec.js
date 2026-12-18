@@ -388,7 +388,7 @@ test.describe('Content Overlap Detection - Non-CMS Mode', () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto('/media', { waitUntil: 'networkidle' });
 
-      const albums = page.locator('[class*="album"], [class*="card"], article');
+      const albums = page.locator('[class*="album"]:not([class*="album-widget"]), [class*="card"], article');
       const count = await albums.count();
 
       if (count >= 2) {

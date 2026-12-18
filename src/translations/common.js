@@ -25,6 +25,11 @@ export const pl = {
     video: 'Wideo',
     reviews: 'Recenzje',
   },
+  albumWidget: {
+    tab: 'CD',
+    heading: 'Nowa płyta',
+    close: 'Zamknij',
+  },
   labels: {
     program: 'program:',
     artists: 'artyści:',
@@ -78,6 +83,11 @@ export const en = {
     photos: 'Photos',
     video: 'Video',
     reviews: 'Reviews',
+  },
+  albumWidget: {
+    tab: 'CD',
+    heading: 'New album',
+    close: 'Close',
   },
   labels: {
     program: 'program:',

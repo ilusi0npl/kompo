@@ -3,6 +3,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { AriaLiveProvider } from './components/AriaLiveAnnouncer/AriaLiveAnnouncer';
 import { useHighContrastInit } from './hooks/useHighContrastInit';
 import SkipLink from './components/SkipLink/SkipLink';
+import AlbumWidget from './components/AlbumWidget/AlbumWidget';
 import Homepage from './pages/Homepage';
 import Bio from './pages/Bio';
 import BioEnsemble from './pages/BioEnsemble';
@@ -51,6 +52,7 @@ function App() {
           <Route path="/kontakt" element={<Kontakt />} />
           </Routes>
           </main>
+          <AlbumWidget />
         </BrowserRouter>
       </AriaLiveProvider>
     </LanguageProvider>

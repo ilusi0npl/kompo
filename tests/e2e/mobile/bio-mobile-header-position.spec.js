@@ -107,7 +107,7 @@ test.describe('Bio Mobile - Header Position on Scroll', () => {
 
     // Get initial header position (the fixed div containing MENU)
     const initialHeaderTop = await page.evaluate(() => {
-      const menuButton = document.querySelector('button');
+      const menuButton = document.querySelector('button.mobile-menu-btn');
       if (!menuButton) return null;
 
       // Find the fixed parent container
@@ -127,7 +127,7 @@ test.describe('Bio Mobile - Header Position on Scroll', () => {
     await page.waitForTimeout(300);
 
     const scrolledHeaderTop = await page.evaluate(() => {
-      const menuButton = document.querySelector('button');
+      const menuButton = document.querySelector('button.mobile-menu-btn');
       if (!menuButton) return null;
 
       let parent = menuButton.parentElement;
