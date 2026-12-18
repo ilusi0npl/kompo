@@ -551,6 +551,30 @@ body.high-contrast .album-widget__link:focus-visible {
   outline-color: #FFBD19;
 }
 
+/* Rows sit inside a scrolling panel, keep the ring inside so it is not clipped */
+.album-widget__link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Streaming service tiles on the CD page: logos are drawn for white */
+.album-link-tile {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 12px;
+  background-color: #FDFDFD;
+}
+
+.album-link-tile:focus-visible {
+  outline: 2px solid #761FE0;
+  outline-offset: 2px;
+}
+
+body.high-contrast .album-link-tile:focus-visible {
+  outline-color: #FFBD19;
+}
+
 /* Contrast toggle icon - needs to stay yellow with enhanced contrast */
 body.high-contrast .contrast-toggle-btn,
 body.high-contrast .contrast-toggle-btn * {

@@ -16,7 +16,9 @@ async function expectAlbumLinks(page, section) {
   await expect(links).toHaveCount(8)
   for (const [i, [service, slug]] of LINKS.entries()) {
     await expect(links.nth(i)).toHaveAttribute('href', FUGA + slug)
-    await expect(links.nth(i)).toContainText(service)
+    const logo = links.nth(i).locator(`img[alt="${service}"]`)
+    await expect(logo).toHaveCount(1)
+    await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
     await expect(links.nth(i)).toHaveAttribute('target', '_blank')
     await expect(links.nth(i)).toHaveAttribute('rel', /noopener/)
   }

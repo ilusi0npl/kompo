@@ -3,6 +3,7 @@ import { navigateToPage } from '../helpers/test-helpers.js'
 
 const FUGA = 'https://lnk.fuga.com/ensemblekompopolex_ensemblekompopolexvol1tylkopolskamuzyka/'
 const SLUGS = ['ms-amzu-1', 'ms-applepre-2', 'ms-deezer-3', 'ms-spotify-4', 'ms-tid-5', 'ms-amazon-6', 'ms-anghami-7', 'ms-pandora-9']
+const SERVICES = ['Amazon Music', 'Apple Music', 'Deezer', 'Spotify', 'TIDAL', 'Amazon', 'Anghami', 'Pandora']
 const toggle = (page) => page.locator('button.album-widget__toggle')
 const panel = (page) => page.locator('#album-widget-panel')
 const NAV_LINKS = 'nav a[href="/bio"], nav a[href="/media"], nav a[href="/kalendarz"], nav a[href="/repertuar"], nav a[href="/fundacja"], nav a[href="/kontakt"]'
@@ -50,6 +51,17 @@ test.describe('Album widget - Desktop', () => {
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute('target', '_blank')
       await expect(link).toHaveAttribute('rel', /noopener/)
+    }
+  })
+
+  test('each panel link shows its loaded service logo, in order', async ({ page }) => {
+    await navigateToPage(page, '/bio')
+    await toggle(page).click()
+    const links = page.locator('a.album-widget__link')
+    for (const [i, service] of SERVICES.entries()) {
+      const logo = links.nth(i).locator(`img[alt="${service}"]`)
+      await expect(logo).toHaveCount(1)
+      await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
     }
   })
 

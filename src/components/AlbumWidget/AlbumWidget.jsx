@@ -156,23 +156,24 @@ export default function AlbumWidget() {
           <p style={{ margin: `0 0 ${12 * scale}px`, fontSize: `${14 * scale}px`, fontWeight: 700 }}>
             {album.title}
           </p>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: `${6 * scale}px` }}>
-            {album.links.map(({ service, url }) => (
-              <li key={service}>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {album.links.map(({ service, url, logo }) => (
+              <li key={service} style={{ borderTop: '1px solid #E5E5E5' }}>
                 <a
                   className="album-widget__link"
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: 'block',
-                    padding: `${6 * scale}px 0`,
-                    fontSize: `${14 * scale}px`,
-                    color: 'inherit',
-                    textDecoration: 'underline',
-                  }}
+                  style={{ display: 'block', padding: `${6 * scale}px 0` }}
                 >
-                  {service}
+                  {/* Mount only while open, like the cover: hidden images fail the all-images contrast spec. */}
+                  {open && (
+                    <img
+                      src={logo}
+                      alt={service}
+                      style={{ display: 'block', height: `${32 * scale}px`, width: 'auto' }}
+                    />
+                  )}
                 </a>
               </li>
             ))}

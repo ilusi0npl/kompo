@@ -8,7 +8,6 @@ const CONTENT_TOP = 276;
 const MONO = "'IBM Plex Mono', monospace";
 
 const label16 = { fontFamily: MONO, fontWeight: 500, fontSize: '16px', lineHeight: 1.48, color: TEXT_COLOR };
-const caps16 = { fontFamily: MONO, fontWeight: 600, fontSize: '16px', lineHeight: 1.48, color: TEXT_COLOR, textTransform: 'uppercase' };
 
 export default function DesktopMediaCd() {
   const { t } = useTranslation();
@@ -45,16 +44,16 @@ export default function DesktopMediaCd() {
             {album.title}
           </h1>
           <p style={label16}>{t('media.cd.listen')}</p>
-          <ul className="flex flex-col" style={{ gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
-            {album.links.map(({ service, url }) => (
+          <ul style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
+            {album.links.map(({ service, url, logo }) => (
               <li key={service}>
                 <a
+                  className="album-link-tile"
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ ...caps16, textDecoration: 'underline' }}
                 >
-                  {service} ↗
+                  <img src={logo} alt={service} style={{ display: 'block', height: '36px', width: 'auto' }} />
                 </a>
               </li>
             ))}
