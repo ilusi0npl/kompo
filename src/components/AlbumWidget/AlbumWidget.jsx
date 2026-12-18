@@ -13,7 +13,13 @@ const getScale = () =>
 export default function AlbumWidget() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(() => sessionStorage.getItem(STORAGE_KEY) === 'true');
+  const [open, setOpen] = useState(() => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY) === 'true';
+    } catch {
+      return false; // storage blocked by the browser
+    }
+  });
   const [scale, setScale] = useState(getScale);
   const toggleRef = useRef(null);
 
@@ -24,7 +30,11 @@ export default function AlbumWidget() {
   }, []);
 
   useEffect(() => {
-    sessionStorage.setItem(STORAGE_KEY, String(open));
+    try {
+      sessionStorage.setItem(STORAGE_KEY, String(open));
+    } catch {
+      // storage blocked: the open state just will not persist
+    }
   }, [open]);
 
   useEffect(() => {
@@ -78,11 +88,9 @@ export default function AlbumWidget() {
           style={{
             width: '100%',
             height: '100%',
-            border: 'none',
             padding: 0,
             cursor: 'pointer',
             writingMode: 'vertical-rl',
-            fontFamily: 'inherit',
             fontSize: `${16 * scale}px`,
             letterSpacing: '0.1em',
           }}

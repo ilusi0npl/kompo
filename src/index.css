@@ -525,11 +525,14 @@ body.high-contrast #fixed-root .album-widget * {
 }
 
 .album-widget__toggle {
+  font-family: 'IBM Plex Mono', monospace;
+  border: 1px solid #FDFDFD;
   background-color: #761FE0;
   color: #FDFDFD;
 }
 
 .album-widget__panel {
+  font-family: 'IBM Plex Mono', monospace;
   background-color: #FDFDFD;
   color: #131313;
   border: 1px solid #131313;

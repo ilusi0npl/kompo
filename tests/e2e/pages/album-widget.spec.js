@@ -8,9 +8,9 @@ const panel = (page) => page.locator('#album-widget-panel')
 const NAV_LINKS = 'nav a[href="/bio"], nav a[href="/media"], nav a[href="/kalendarz"], nav a[href="/repertuar"], nav a[href="/fundacja"], nav a[href="/kontakt"]'
 
 async function maxRight(locator) {
-  const boxes = await locator.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0))
-  expect(boxes.length).toBeGreaterThan(0)
-  return Math.max(...boxes.map((r) => r.right))
+  const rights = await locator.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => r.right))
+  expect(rights.length).toBeGreaterThan(0)
+  return Math.max(...rights)
 }
 
 test.describe('Album widget - Desktop', () => {
@@ -70,6 +70,19 @@ test.describe('Album widget - Desktop', () => {
     await toggle(page).click()
     await navigateToPage(page, '/kontakt')
     await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true')
+    await expect(panel(page)).toBeVisible()
+  })
+
+  test('still works when the browser blocks sessionStorage', async ({ page }) => {
+    await page.addInitScript(() => {
+      const blocked = () => { throw new Error('blocked') }
+      Object.defineProperty(window, 'sessionStorage', { value: { getItem: blocked, setItem: blocked } })
+    })
+    await navigateToPage(page, '/kalendarz')
+    await expect(page.locator('section').first()).toBeVisible()
+    await expect(toggle(page)).toBeVisible()
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false')
+    await toggle(page).click()
     await expect(panel(page)).toBeVisible()
   })
 
