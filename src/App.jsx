@@ -39,7 +39,7 @@ function App() {
           <Route path="/media/wideo" element={<MediaWideo />} />
           <Route path="/media/galeria/:id" element={<MediaGaleria />} />
           <Route path="/media/cd" element={<MediaCd />} />
-<Route path="/media/recenzje" element={<MediaRecenzje />} />
+          <Route path="/media/recenzje" element={<MediaRecenzje />} />
           <Route path="/media/recenzje/:id" element={<MediaRecenzje />} />
           <Route path="/kalendarz" element={<Kalendarz />} />
           <Route path="/archiwalne" element={<Archiwalne />} />
