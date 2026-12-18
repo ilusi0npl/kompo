@@ -20,6 +20,7 @@ export const pl = {
   tabs: {
     upcoming: 'Nadchodzące',
     archived: 'Archiwalne',
+    cd: 'CD',
     photos: 'Zdjęcia',
     video: 'Wideo',
     reviews: 'Recenzje',
@@ -73,6 +74,7 @@ export const en = {
   tabs: {
     upcoming: 'Upcoming',
     archived: 'Archived',
+    cd: 'CD',
     photos: 'Photos',
     video: 'Video',
     reviews: 'Reviews',

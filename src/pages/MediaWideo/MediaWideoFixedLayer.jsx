@@ -145,13 +145,31 @@ export default function MediaWideoFixedLayer({ scale = 1, viewportHeight = 700 }
           }}
         />
 
-        {/* Nawigacja Zdjęcia / Wideo / Recenzje - Wideo active */}
+        {/* Nawigacja CD / Zdjęcia / Wideo / Recenzje - Wideo active */}
+        <Link
+          to="/media/cd"
+          className="filter-tab"
+          style={{
+            position: 'absolute',
+            left: `${185 * scale}px`,
+            top: `${190 * scale}px`,
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontWeight: 600,
+            fontSize: `${24 * scale}px`,
+            lineHeight: 1.44,
+            color: TEXT_COLOR,
+            pointerEvents: 'auto',
+            zIndex: 101,
+          }}
+        >
+          {t('common.tabs.cd')}
+        </Link>
         <Link
           to="/media"
           className="filter-tab"
           style={{
             position: 'absolute',
-            left: `${185 * scale}px`,
+            left: `${405 * scale}px`,
             top: `${190 * scale}px`,
             fontFamily: "'IBM Plex Mono', monospace",
             fontWeight: 600,
@@ -168,7 +186,7 @@ export default function MediaWideoFixedLayer({ scale = 1, viewportHeight = 700 }
           className="filter-tab filter-tab--active"
           style={{
             position: 'absolute',
-            left: `${405 * scale}px`,
+            left: `${625 * scale}px`,
             top: `${190 * scale}px`,
             fontFamily: "'IBM Plex Mono', monospace",
             fontWeight: 600,
@@ -186,7 +204,7 @@ export default function MediaWideoFixedLayer({ scale = 1, viewportHeight = 700 }
           className="filter-tab"
           style={{
             position: 'absolute',
-            left: `${625 * scale}px`,
+            left: `${845 * scale}px`,
             top: `${190 * scale}px`,
             fontFamily: "'IBM Plex Mono', monospace",
             fontWeight: 600,

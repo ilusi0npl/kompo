@@ -3,6 +3,7 @@
 
 export const pl = {
   sideTitle: 'Media',
+  cd: { listen: 'Słuchaj' },
   reviews: {
     back: 'Wszystkie recenzje',
     source: 'Źródło',
@@ -33,6 +34,7 @@ export const pl = {
 
 export const en = {
   sideTitle: 'Media',
+  cd: { listen: 'Listen' },
   reviews: {
     back: 'All reviews',
     source: 'Source',

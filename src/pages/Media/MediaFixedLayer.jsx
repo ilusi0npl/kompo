@@ -13,9 +13,10 @@ const BACKGROUND_COLOR = '#34B898';
 const TEXT_COLOR = '#131313';
 const ACTIVE_COLOR = '#761FE0';
 const TABS = [
-  { key: 'photos', to: '/media', left: 185 },
-  { key: 'video', to: '/media/wideo', left: 405 },
-  { key: 'reviews', to: '/media/recenzje', left: 625 },
+  { key: 'cd', to: '/media/cd', left: 185 },
+  { key: 'photos', to: '/media', left: 405 },
+  { key: 'video', to: '/media/wideo', left: 625 },
+  { key: 'reviews', to: '/media/recenzje', left: 845 },
 ];
 
 export default function MediaFixedLayer({ scale = 1, viewportHeight = 700, activeTab = 'photos' }) {

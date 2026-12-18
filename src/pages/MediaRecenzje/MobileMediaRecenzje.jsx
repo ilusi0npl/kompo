@@ -167,9 +167,10 @@ export default function MobileMediaRecenzje({ events, event }) {
         headerHeight={326}
         activeColor={ACTIVE_TAB_COLOR}
         navLinksTop={257}
-        navLinksGap={40}
+        navLinksGap={24}
         navLinksFontSize={20}
         navLinks={[
+          { label: t('common.tabs.cd'), to: '/media/cd', isActive: false },
           { label: t('common.tabs.photos'), to: '/media', isActive: false },
           { label: t('common.tabs.video'), to: '/media/wideo', isActive: false },
           { label: t('common.tabs.reviews'), to: '/media/recenzje', isActive: true },
