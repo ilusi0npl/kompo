@@ -562,8 +562,20 @@ body.high-contrast .album-widget__link:focus-visible {
   align-items: center;
   box-sizing: border-box;
   height: 56px;
+  gap: 12px;
   padding: 0 12px;
   background-color: #FDFDFD;
+}
+
+.album-link-tile__logo {
+  flex: 0 0 100px;
+}
+
+.album-link-tile__divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 12px 0;
+  background-color: #C8C8C8;
 }
 
 .album-link-tile:focus-visible {

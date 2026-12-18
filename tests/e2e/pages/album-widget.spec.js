@@ -4,6 +4,8 @@ import { navigateToPage } from '../helpers/test-helpers.js'
 const FUGA = 'https://lnk.fuga.com/ensemblekompopolex_ensemblekompopolexvol1tylkopolskamuzyka/'
 const SLUGS = ['ms-amzu-1', 'ms-applepre-2', 'ms-deezer-3', 'ms-spotify-4', 'ms-tid-5', 'ms-amazon-6', 'ms-anghami-7', 'ms-pandora-9']
 const SERVICES = ['Amazon Music', 'Apple Music', 'Deezer', 'Spotify', 'TIDAL', 'Amazon', 'Anghami', 'Pandora']
+const ACTIONS_PL = ['Słuchaj', 'Pre-add', 'Słuchaj', 'Słuchaj', 'Słuchaj', 'Kup', 'Słuchaj', 'Słuchaj']
+const ACTIONS_EN = ['Listen', 'Pre-Add', 'Listen', 'Listen', 'Listen', 'Shop', 'Listen', 'Listen']
 const toggle = (page) => page.locator('button.album-widget__toggle')
 const panel = (page) => page.locator('#album-widget-panel')
 const NAV_LINKS = 'nav a[href="/bio"], nav a[href="/media"], nav a[href="/kalendarz"], nav a[href="/repertuar"], nav a[href="/fundacja"], nav a[href="/kontakt"]'
@@ -63,6 +65,15 @@ test.describe('Album widget - Desktop', () => {
       await expect(logo).toHaveCount(1)
       await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
     }
+  })
+
+  test('each panel link shows its action word in Polish and English', async ({ page }) => {
+    await navigateToPage(page, '/bio')
+    await toggle(page).click()
+    const links = page.locator('a.album-widget__link')
+    await expect(links).toHaveText(ACTIONS_PL)
+    await page.locator('button.language-toggle').first().click()
+    await expect(links).toHaveText(ACTIONS_EN)
   })
 
   test('collapsed tab stays right of the side navigation in PL and EN', async ({ page }) => {

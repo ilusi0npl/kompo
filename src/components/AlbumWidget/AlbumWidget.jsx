@@ -157,22 +157,28 @@ export default function AlbumWidget() {
             {album.title}
           </p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {album.links.map(({ service, url, logo }) => (
+            {album.links.map(({ service, url, logo, action }) => (
               <li key={service} style={{ borderTop: '1px solid #E5E5E5' }}>
                 <a
                   className="album-widget__link"
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'block', padding: `${6 * scale}px 0` }}
+                  style={{ display: 'flex', alignItems: 'center', gap: `${12 * scale}px`, padding: `${6 * scale}px 0` }}
                 >
                   {/* Mount only while open, like the cover: hidden images fail the all-images contrast spec. */}
                   {open && (
-                    <img
-                      src={logo}
-                      alt={service}
-                      style={{ display: 'block', height: `${32 * scale}px`, width: 'auto' }}
-                    />
+                    <>
+                      <span style={{ flex: `0 0 ${96 * scale}px` }}>
+                        <img
+                          src={logo}
+                          alt={service}
+                          style={{ display: 'block', height: `${32 * scale}px`, width: 'auto', maxWidth: '100%' }}
+                        />
+                      </span>
+                      <span style={{ alignSelf: 'stretch', width: '1px', backgroundColor: '#C8C8C8' }} />
+                      <span style={{ fontSize: `${14 * scale}px` }}>{t(`media.cd.${action}`)}</span>
+                    </>
                   )}
                 </a>
               </li>

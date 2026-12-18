@@ -8,6 +8,8 @@ const LINKS = [
   ['Spotify', 'ms-spotify-4'], ['TIDAL', 'ms-tid-5'], ['Amazon', 'ms-amazon-6'],
   ['Anghami', 'ms-anghami-7'], ['Pandora', 'ms-pandora-9'],
 ]
+const ACTIONS_PL = ['Słuchaj', 'Pre-add', 'Słuchaj', 'Słuchaj', 'Słuchaj', 'Kup', 'Słuchaj', 'Słuchaj']
+const ACTIONS_EN = ['Listen', 'Pre-Add', 'Listen', 'Listen', 'Listen', 'Shop', 'Listen', 'Listen']
 const MEDIA_PAGES = ['/media', '/media/wideo', '/media/recenzje', '/media/cd']
 const TAB_LABELS = ['CD', 'Zdjęcia', 'Wideo', 'Recenzje']
 
@@ -46,6 +48,14 @@ test.describe('Media CD - Desktop', () => {
     await expect(page.locator('[data-section="media-cd"] h1')).toHaveText(TITLE)
     await expect(page.locator(`[data-section="media-cd"] img[alt="${TITLE}"]`)).toBeVisible()
     await expectAlbumLinks(page, 'media-cd')
+  })
+
+  test('each service link shows its action word in Polish and English', async ({ page }) => {
+    await navigateToPage(page, '/media/cd')
+    const links = page.locator(`[data-section="media-cd"] a[href^="${FUGA}"]`)
+    await expect(links).toHaveText(ACTIONS_PL)
+    await page.locator('button.language-toggle').first().click()
+    await expect(links).toHaveText(ACTIONS_EN)
   })
 
   test('/media still opens Zdjęcia', async ({ page }) => {

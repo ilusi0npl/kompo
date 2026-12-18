@@ -68,9 +68,8 @@ export default function MobileMediaCd() {
         >
           {album.title}
         </h1>
-        <p style={label14}>{t('media.cd.listen')}</p>
-        <ul style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
-          {album.links.map(({ service, url, logo }) => (
+        <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
+          {album.links.map(({ service, url, logo, action }) => (
             <li key={service}>
               <a
                 className="album-link-tile"
@@ -78,7 +77,11 @@ export default function MobileMediaCd() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img src={logo} alt={service} style={{ display: 'block', height: '32px', width: 'auto', maxWidth: '100%' }} />
+                <span className="album-link-tile__logo">
+                  <img src={logo} alt={service} style={{ display: 'block', height: '32px', width: 'auto', maxWidth: '100%' }} />
+                </span>
+                <span className="album-link-tile__divider" />
+                <span style={label14}>{t(`media.cd.${action}`)}</span>
               </a>
             </li>
           ))}
