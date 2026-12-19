@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import FixedPortal from '../FixedPortal/FixedPortal';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useCdAlbums } from '../../hooks/useSanityCdAlbums';
@@ -52,7 +52,7 @@ export default function AlbumWidget() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  if (pathname === '/media/cd' || loading || !album) return null;
+  if (pathname === '/media/cd' || pathname.startsWith('/media/cd/') || loading || !album) return null;
 
   const isDesktop = window.innerWidth > BREAKPOINT;
   const tabWidth = (isDesktop ? 40 : 32) * scale;
@@ -156,7 +156,9 @@ export default function AlbumWidget() {
             />
           )}
           <p style={{ margin: `0 0 ${12 * scale}px`, fontSize: `${14 * scale}px`, fontWeight: 700 }}>
-            {album.title}
+            <Link className="album-widget__title" to={`/media/cd/${album.slug}`} style={{ color: 'inherit' }}>
+              {album.title}
+            </Link>
           </p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {album.links.map(({ service, name, url, logo, action }) => (

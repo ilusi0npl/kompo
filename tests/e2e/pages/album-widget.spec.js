@@ -110,8 +110,21 @@ test.describe('Album widget - Desktop', () => {
     await expect(panel(page)).toBeVisible()
   })
 
-  test('is not rendered on the CD page', async ({ page }) => {
-    await navigateToPage(page, '/media/cd')
+  test('is not rendered on the CD list or an album page', async ({ page }) => {
+    for (const path of ['/media/cd', '/media/cd/ensemble-kompopolex-vol-1']) {
+      await navigateToPage(page, path)
+      await expect(page.locator('.album-widget')).toHaveCount(0)
+    }
+  })
+
+  test('panel title opens the album page', async ({ page }) => {
+    await navigateToPage(page, '/bio')
+    await toggle(page).click()
+    const title = page.locator('a.album-widget__title')
+    await expect(title).toHaveAttribute('href', '/media/cd/ensemble-kompopolex-vol-1')
+    await expect(title).toHaveText('ENSEMBLE KOMPOPOLEX Vol. 1 - Tylko Polska Muzyka')
+    await title.click()
+    await expect(page).toHaveURL('/media/cd/ensemble-kompopolex-vol-1')
     await expect(page.locator('.album-widget')).toHaveCount(0)
   })
 
