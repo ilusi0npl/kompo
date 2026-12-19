@@ -79,6 +79,9 @@ export const structure = (S: StructureBuilder) =>
           S.list()
             .title('Media')
             .items([
+              S.documentTypeListItem('cdAlbum')
+                .title('CD (Płyty)')
+                .icon(() => '💿'),
               S.documentTypeListItem('photoAlbum')
                 .title('Galeria (Albumy)')
                 .icon(() => '📷'),
@@ -149,6 +152,7 @@ export const structure = (S: StructureBuilder) =>
             .title('Wszystkie typy dokumentów')
             .items([
               S.documentTypeListItem('bioProfile').title('Bio Profile'),
+              S.documentTypeListItem('cdAlbum').title('CD Albums'),
               S.documentTypeListItem('composer').title('Composers'),
               S.documentTypeListItem('event').title('Events'),
               S.documentTypeListItem('fundacjaPage').title('Fundacja Page'),
