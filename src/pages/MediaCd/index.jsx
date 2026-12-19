@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useParams, Navigate } from 'react-router';
 import ResponsiveWrapper from '../../components/ResponsiveWrapper/ResponsiveWrapper';
 import MediaFixedLayer from '../Media/MediaFixedLayer';
 import DesktopMediaCd from './DesktopMediaCd';
@@ -30,6 +31,7 @@ function Status({ children, color = TEXT_COLOR }) {
 }
 
 export default function MediaCd() {
+  const { slug } = useParams();
   const { albums, loading } = useCdAlbums();
   const { t } = useTranslation();
   const [viewportWidth, setViewportWidth] = useState(
@@ -42,12 +44,18 @@ export default function MediaCd() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // List and album pages share this component, so the router keeps the old scroll position.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
   const isMobile = viewportWidth <= BREAKPOINT;
   const scale = viewportWidth / DESKTOP_WIDTH;
 
-  if (loading) return <Status>{t('common.loading.album')}</Status>;
+  if (loading) return <Status>{t(slug ? 'common.loading.album' : 'common.loading.albums')}</Status>;
 
-  const album = albums[0];
+  const album = slug ? albums.find(a => a.slug === slug) : null;
+  if (slug && !album) return <Navigate to="/media/cd" replace />;
 
   return (
     <>
@@ -56,8 +64,8 @@ export default function MediaCd() {
       )}
 
       <ResponsiveWrapper
-        desktopContent={<DesktopMediaCd album={album} />}
-        mobileContent={<MobileMediaCd album={album} />}
+        desktopContent={<DesktopMediaCd albums={albums} album={album} />}
+        mobileContent={<MobileMediaCd albums={albums} album={album} />}
         desktopHeight="auto"
         mobileHeight="auto"
         backgroundColor={BACKGROUND_COLOR}
