@@ -65,6 +65,7 @@ test.describe('Album widget - Desktop', () => {
       await expect(logo).toHaveCount(1)
       await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
     }
+    await expect(page.locator('a.album-widget__link img[alt="Apple Music"]')).toHaveAttribute('src', /\/logo-applemusic\.svg$/)
   })
 
   test('each panel link shows its action word in Polish and English', async ({ page }) => {

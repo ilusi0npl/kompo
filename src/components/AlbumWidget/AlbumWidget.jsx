@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import FixedPortal from '../FixedPortal/FixedPortal';
 import { useTranslation } from '../../hooks/useTranslation';
-import { album } from '../../pages/MediaCd/cd-config';
+import { useCdAlbums } from '../../hooks/useSanityCdAlbums';
 
 const STORAGE_KEY = 'albumWidgetOpen';
 const BREAKPOINT = 768;
@@ -13,6 +13,8 @@ const getScale = () =>
 export default function AlbumWidget() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const { albums, loading } = useCdAlbums();
+  const album = albums[0];
   const [open, setOpen] = useState(() => {
     try {
       return sessionStorage.getItem(STORAGE_KEY) === 'true';
@@ -50,7 +52,7 @@ export default function AlbumWidget() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  if (pathname === '/media/cd') return null;
+  if (pathname === '/media/cd' || loading || !album) return null;
 
   const isDesktop = window.innerWidth > BREAKPOINT;
   const tabWidth = (isDesktop ? 40 : 32) * scale;
@@ -157,7 +159,7 @@ export default function AlbumWidget() {
             {album.title}
           </p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {album.links.map(({ service, url, logo, action }) => (
+            {album.links.map(({ service, name, url, logo, action }) => (
               <li key={service} style={{ borderTop: '1px solid #E5E5E5' }}>
                 <a
                   className="album-widget__link"
@@ -172,7 +174,7 @@ export default function AlbumWidget() {
                       <span style={{ flex: `0 0 ${96 * scale}px` }}>
                         <img
                           src={logo}
-                          alt={service}
+                          alt={name}
                           style={{ display: 'block', height: `${32 * scale}px`, width: 'auto', maxWidth: '100%' }}
                         />
                       </span>

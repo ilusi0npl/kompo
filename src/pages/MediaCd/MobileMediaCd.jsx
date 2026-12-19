@@ -1,7 +1,7 @@
 import MobileHeader, { MobileHeaderSpacer } from '../../components/MobileHeader/MobileHeader';
 import MobileFooter from '../../components/Footer/MobileFooter';
 import { useTranslation } from '../../hooks/useTranslation';
-import { album, BACKGROUND_COLOR, LINE_COLOR, TEXT_COLOR, ACTIVE_TAB_COLOR } from './cd-config';
+import { BACKGROUND_COLOR, LINE_COLOR, TEXT_COLOR, ACTIVE_TAB_COLOR } from './cd-config';
 
 const MOBILE_WIDTH = 390;
 const mobileLinePositions = [97, 195, 292];
@@ -9,7 +9,7 @@ const MONO = "'IBM Plex Mono', monospace";
 
 const label14 = { fontFamily: MONO, fontWeight: 500, fontSize: '14px', lineHeight: 1.48, color: TEXT_COLOR };
 
-export default function MobileMediaCd() {
+export default function MobileMediaCd({ album }) {
   const { t } = useTranslation();
 
   return (
@@ -69,7 +69,7 @@ export default function MobileMediaCd() {
           {album.title}
         </h1>
         <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
-          {album.links.map(({ service, url, logo, action }) => (
+          {album.links.map(({ service, name, url, logo, action }) => (
             <li key={service}>
               <a
                 className="album-link-tile"
@@ -78,7 +78,7 @@ export default function MobileMediaCd() {
                 rel="noopener noreferrer"
               >
                 <span className="album-link-tile__logo">
-                  <img src={logo} alt={service} style={{ display: 'block', height: '32px', width: 'auto', maxWidth: '100%' }} />
+                  <img src={logo} alt={name} style={{ display: 'block', height: '32px', width: 'auto', maxWidth: '100%' }} />
                 </span>
                 <span className="album-link-tile__divider" />
                 <span style={label14}>{t(`media.cd.${action}`)}</span>

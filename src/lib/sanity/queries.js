@@ -247,3 +247,17 @@ export const reviewEventsQuery = `
     }
   }
 `
+
+// CD albums, newest first; the first one feeds the floating widget
+export const cdAlbumsQuery = `
+  *[_type == "cdAlbum" && defined(publishedAt)] | order(publishedAt desc) {
+    _id,
+    "slug": slug.current,
+    titlePl,
+    titleEn,
+    "coverUrl": cover.asset->url,
+    descriptionPl,
+    descriptionEn,
+    links[] { service, url, action }
+  }
+`

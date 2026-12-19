@@ -48,6 +48,7 @@ test.describe('Media CD - Desktop', () => {
     await expect(page.locator('[data-section="media-cd"] h1')).toHaveText(TITLE)
     await expect(page.locator(`[data-section="media-cd"] img[alt="${TITLE}"]`)).toBeVisible()
     await expectAlbumLinks(page, 'media-cd')
+    await expect(page.locator('[data-section="media-cd"] img[alt="Apple Music"]')).toHaveAttribute('src', /\/logo-applemusic\.svg$/)
   })
 
   test('each service link shows its action word in Polish and English', async ({ page }) => {

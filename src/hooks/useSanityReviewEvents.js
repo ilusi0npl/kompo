@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext'
 const pick = (pl, en, language) => (language === 'pl' ? (pl || en || '') : (en || pl || ''))
 
 // Excerpts are pasted as plain text; a blank line starts a new paragraph.
-const toParagraphs = (text) => (text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+export const toParagraphs = (text) => (text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
 
 const formatDate = (iso) => (iso ? iso.split('-').reverse().join('.') : '')
 
