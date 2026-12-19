@@ -162,7 +162,7 @@ export default function AlbumWidget() {
           </p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {album.links.map(({ service, name, url, logo, action }) => (
-              <li key={service + url}style={{ borderTop: '1px solid #E5E5E5' }}>
+              <li key={service + url} style={{ borderTop: '1px solid #E5E5E5' }}>
                 <a
                   className="album-widget__link"
                   href={url}
