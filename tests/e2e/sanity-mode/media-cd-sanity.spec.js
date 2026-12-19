@@ -68,6 +68,23 @@ test.describe('CD albums in Sanity mode', () => {
     await expect(page.locator('[data-section="media-cd"] a[href="https://example.com/spotify"]')).toHaveCount(1)
   })
 
+  test('two links of the same service render without duplicate-key warnings', async ({ page }) => {
+    const messages = []
+    page.on('console', (msg) => messages.push(msg.text()))
+    const links = [
+      { service: 'spotify', url: 'https://example.com/spotify-listen', action: 'listen' },
+      { service: 'spotify', url: 'https://example.com/spotify-preadd', action: 'preAdd' },
+    ]
+    await mockCd(page, json([{ ...RECORD, links }]))
+    await mockCover(page)
+    await page.goto('/media/cd/plyta-testowa')
+    await expect(page.locator('[data-section="media-cd"] a[href^="https://example.com/spotify-"]')).toHaveCount(2)
+    await page.goto('/kontakt')
+    await page.locator('button.album-widget__toggle').click()
+    await expect(page.locator('.album-widget a[href^="https://example.com/spotify-"]')).toHaveCount(2)
+    expect(messages.filter((m) => m.includes('same key'))).toEqual([])
+  })
+
   test('direct visit to an album waits for the data', async ({ page }) => {
     await mockCd(page, json([RECORD]))
     await mockCover(page)

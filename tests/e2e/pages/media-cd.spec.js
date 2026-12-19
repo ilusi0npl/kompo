@@ -59,6 +59,8 @@ test.describe('Media CD - Desktop', () => {
     await expect(tile).toHaveAttribute('href', ALBUM)
     await expect(tile).toContainText(TITLE)
     await expectNaturalRatio(tile.locator('img'))
+    await expect(tile.locator('img')).toHaveAttribute('alt', '')
+    await expect(page.getByRole('link', { name: TITLE, exact: true })).toHaveCount(1)
     await expect(page.locator(`[data-section="media-cd"] a[href^="${FUGA}"]`)).toHaveCount(0)
   })
 
@@ -133,6 +135,7 @@ test.describe('Media CD - Mobile', () => {
     await expect(tile).toHaveCount(1)
     await expect(tile).toContainText(TITLE)
     await expectNaturalRatio(tile.locator('img'))
+    await expect(tile.locator('img')).toHaveAttribute('alt', '')
     await expect(page.locator(`[data-section="media-cd-mobile"] a[href^="${FUGA}"]`)).toHaveCount(0)
     expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(390)
   })

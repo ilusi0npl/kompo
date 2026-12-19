@@ -22,7 +22,7 @@ function AlbumTiles({ albums }) {
           className="cd-album-tile flex flex-col"
           style={{ gap: '12px', textDecoration: 'none' }}
         >
-          <img src={album.cover} alt={album.title} style={{ width: '350px', height: 'auto', display: 'block' }} />
+          <img src={album.cover} alt="" style={{ width: '350px', height: 'auto', display: 'block' }} />
           <p
             style={{
               fontFamily: MONO,
@@ -76,7 +76,7 @@ function AlbumDetail({ album, t }) {
       {album.links.length > 0 && (
         <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
           {album.links.map(({ service, name, url, logo, action }) => (
-            <li key={service}>
+            <li key={service + url}>
               <a
                 className="album-link-tile"
                 href={url}

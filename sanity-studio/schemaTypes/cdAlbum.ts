@@ -1,5 +1,8 @@
 import type { Rule } from 'sanity'
 
+export const validateSlug = (value?: { current?: string }) =>
+  !value?.current || /^[a-z0-9-]+$/.test(value.current) || 'Tylko małe litery, cyfry i myślniki'
+
 /**
  * CD Album Schema
  *
@@ -30,13 +33,12 @@ export default {
       description:
         'Tworzy adres /media/cd/... Pierwsza płyta musi mieć adres ensemble-kompopolex-vol-1, wpisany ręcznie.',
       options: { source: 'titlePl', maxLength: 80 },
-      validation: (Rule: Rule) => Rule.required(),
+      validation: (Rule: Rule) => Rule.required().custom(validateSlug),
     },
     {
       name: 'cover',
       title: 'Okładka',
       type: 'image',
-      options: { hotspot: true },
       validation: (Rule: Rule) => Rule.required(),
     },
     {
